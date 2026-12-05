@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://r75is0ye0wt"]
+
+[ext_resource type="Script" uid="uid://ca15ut2e8uct6" path="res://scripts/how_to_play.gd" id="1_d4i75"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ii8kr"]
+font_size = 48
+
+[node name="HowToPlay" type="Control" unique_id=1575610006]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d4i75")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1311781891]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05490196, 0.078431375, 0.1254902, 1)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=50850793]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 80
+theme_override_constants/margin_top = 80
+theme_override_constants/margin_right = 80
+theme_override_constants/margin_bottom = 80
+
+[node name="Column" type="VBoxContainer" parent="Margin" unique_id=61011203]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Heading" type="Label" parent="Margin/Column" unique_id=1537280746]
+layout_mode = 2
+text = "How to Play"
+label_settings = SubResource("LabelSettings_ii8kr")
+
+[node name="Goal" type="Label" parent="Margin/Column" unique_id=26151789]
+layout_mode = 2
+text = "You are DAVID, the station's maintenance drone. In each sector, push the crate onto the pressure plate, find the Reconstructive Nanite, then repair the node to open the door. Restore all three sectors to restart the reactor."
+autowrap_mode = 2
+
+[node name="Controls" type="Label" parent="Margin/Column" unique_id=1539042908]
+layout_mode = 2
+text = "WASD - Move
+E or Left Click - Interact
+R - Reset the crate
+Esc - Pause"
+
+[node name="Tip" type="Label" parent="Margin/Column" unique_id=1351536001]
+layout_mode = 2
+text = "Tip: you push the crate by moving into it, one square at a time. Plan your route before you push."
+autowrap_mode = 2
+
+[node name="Gap" type="Control" parent="Margin/Column" unique_id=1013662808]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BackButton" type="Button" parent="Margin/Column" unique_id=1548955943]
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 2
+text = "Back"

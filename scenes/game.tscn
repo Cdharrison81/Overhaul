@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://dyv54gielyxul"]
+
+[ext_resource type="Script" uid="uid://e02rwjqmb2p3" path="res://scripts/game.gd" id="1_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://7af0h8g62qkd" path="res://scenes/david.tscn" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://dgmvhv7nspon0" path="res://scripts/camera_3d.gd" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://db0t2nbsaxpav" path="res://scripts/rooms.gd" id="3_lnu2h"]
+[ext_resource type="Script" uid="uid://dlihqfxh00mx6" path="res://scripts/pause_menu.gd" id="5_iywne"]
+
+[sub_resource type="Environment" id="Environment_ii8kr"]
+background_mode = 1
+background_color = Color(0.019607844, 0.02745098, 0.047058824, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.53333336, 0.57254905, 0.6901961, 1)
+ambient_light_energy = 0.5
+
+[sub_resource type="LabelSettings" id="LabelSettings_kmmdg"]
+font_size = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_3eevw"]
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_1x28y"]
+font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_ex54x"]
+font_size = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_ii8kr"]
+font_size = 48
+
+[node name="Game" type="Node3D" unique_id=1657698992]
+script = ExtResource("1_lbhrr")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1949260250]
+environment = SubResource("Environment_ii8kr")
+
+[node name="Light" type="OmniLight3D" parent="." unique_id=1677850946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 0)
+light_energy = 1.4
+omni_range = 26.0
+
+[node name="David" parent="." unique_id=178926523 instance=ExtResource("1_yqjtg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=492789073 node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.544639, 0.8386706, 0, -0.8386706, 0.544639, -8, 6.843452, 7.248929)
+current = true
+fov = 60.0
+script = ExtResource("2_lnu2h")
+target = NodePath("../David")
+offset = Vector3(0, 8, 8)
+
+[node name="Rooms" type="Node3D" parent="." unique_id=210869341]
+script = ExtResource("3_lnu2h")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1983489626]
+
+[node name="Message" type="Label" parent="HUD" unique_id=1871800848]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = -109.0
+offset_right = 4.0
+offset_bottom = -75.0
+grow_horizontal = 2
+grow_vertical = 0
+horizontal_alignment = 1
+
+[node name="Objective" type="Label" parent="HUD" unique_id=97212336]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 34.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+label_settings = SubResource("LabelSettings_kmmdg")
+horizontal_alignment = 1
+
+[node name="RoomLabel" type="Label" parent="HUD" unique_id=2133543337]
+offset_right = 40.0
+offset_bottom = 34.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+label_settings = SubResource("LabelSettings_3eevw")
+
+[node name="Controls" type="Label" parent="HUD" unique_id=824290709]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 34.0
+grow_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+text = "WASD/Arrow Keys - Move
+E - Interact   
+R - Reset crates   Esc - Pause"
+label_settings = SubResource("LabelSettings_1x28y")
+horizontal_alignment = 2
+
+[node name="Prompt" type="Label" parent="HUD" unique_id=531828581]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -17.0
+offset_right = 20.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+label_settings = SubResource("LabelSettings_ex54x")
+horizontal_alignment = 1
+
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=1632805736]
+layer = 10
+script = ExtResource("5_iywne")
+
+[node name="Dim" type="ColorRect" parent="PauseMenu" unique_id=1287449993]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.41960785)
+
+[node name="Center" type="CenterContainer" parent="PauseMenu" unique_id=432822115]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="PauseMenu/Center" unique_id=1004863510]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PausedLabel" type="Label" parent="PauseMenu/Center/Column" unique_id=806627640]
+layout_mode = 2
+text = "PAUSED"
+label_settings = SubResource("LabelSettings_ii8kr")
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Center/Column" unique_id=1254771900]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="PauseMenu/Center/Column" unique_id=803790951]
+layout_mode = 2
+text = "Restart Room"
+
+[node name="MenuButton" type="Button" parent="PauseMenu/Center/Column" unique_id=38667323]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="PauseMenu/Center/Column" unique_id=377131333]
+layout_mode = 2
+text = "Quit Game"

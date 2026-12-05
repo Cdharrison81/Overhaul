@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://b1yb8heyg3ds6"]
+
+[ext_resource type="Script" uid="uid://qrt4rr6xo2v1" path="res://scripts/win.gd" id="1_r4oei"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kmmdg"]
+font_size = 64
+
+[sub_resource type="LabelSettings" id="LabelSettings_3eevw"]
+font_size = 28
+
+[node name="Win" type="Control" unique_id=1796470341]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r4oei")
+
+[node name="Background" type="ColorRect" parent="." unique_id=571790594]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05490196, 0.078431375, 0.1254902, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=55868763]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="Center" unique_id=317638295]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Center/Column" unique_id=25610468]
+layout_mode = 2
+text = "STATION RESTORED"
+label_settings = SubResource("LabelSettings_kmmdg")
+horizontal_alignment = 1
+
+[node name="Summary" type="Label" parent="Center/Column" unique_id=1983280326]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_3eevw")
+horizontal_alignment = 1
+
+[node name="Story" type="Label" parent="Center/Column" unique_id=342775148]
+layout_mode = 2
+text = "The reactor hums back to life. The beacon wakes and calls the crew home.
+A reply arrives almost at once, in Captain Dart's voice.
+\"Thank you, DAVID. We're almost there.\"
+Source of transmission: Niel-Fennic. Internal."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Gap" type="Control" parent="Center/Column" unique_id=1060233141]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+
+[node name="PlayAgainButton" type="Button" parent="Center/Column" unique_id=233860195]
+custom_minimum_size = Vector2(260, 52)
+layout_mode = 2
+text = "Play Again"
+
+[node name="MenuButton" type="Button" parent="Center/Column" unique_id=1063555730]
+layout_mode = 2
+text = "Main Menu"
+
+[node name="QuitButton" type="Button" parent="Center/Column" unique_id=778905323]
+layout_mode = 2
+text = "Quit"

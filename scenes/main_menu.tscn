@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dstlpku0xb1p7"]
+
+[ext_resource type="Script" uid="uid://cqc6qfoyb01u" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ekxnf"]
+font_size = 72
+
+[node name="MainMenu" type="Control" unique_id=1667405716]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="Background" type="ColorRect" parent="." unique_id=146729616]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05490196, 0.078431375, 0.1254902, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1954149444]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="Center" unique_id=1374958495]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Column" unique_id=131619067]
+layout_mode = 2
+text = "OVERHAUL"
+label_settings = SubResource("LabelSettings_ekxnf")
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="Center/Column" unique_id=1775286130]
+layout_mode = 2
+text = "Restore the Niel-Fennic"
+horizontal_alignment = 1
+
+[node name="Gap" type="Control" parent="Center/Column" unique_id=1212827391]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="Center/Column" unique_id=1621961874]
+custom_minimum_size = Vector2(280, 54)
+layout_mode = 2
+text = "Start Game"
+
+[node name="HowToPlayButton" type="Button" parent="Center/Column" unique_id=881621570]
+layout_mode = 2
+text = "How to Play"
+
+[node name="SettingsButton" type="Button" parent="Center/Column" unique_id=2084855568]
+layout_mode = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="Center/Column" unique_id=1186674240]
+layout_mode = 2
+text = "Quit"

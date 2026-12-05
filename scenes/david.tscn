@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://7af0h8g62qkd"]
+
+[ext_resource type="Script" uid="uid://qdxjc4nb3utj" path="res://scripts/david.gd" id="1_vuts3"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ii8kr"]
+radius = 0.45
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3eevw"]
+albedo_color = Color(0.54901963, 0.5647059, 0.6, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_kmmdg"]
+material = SubResource("StandardMaterial3D_3eevw")
+radius = 0.45
+height = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ex54x"]
+albedo_color = Color(1, 0.5019608, 0.09803922, 1)
+emission_enabled = true
+emission = Color(1, 0.5019608, 0.09803922, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1x28y"]
+material = SubResource("StandardMaterial3D_ex54x")
+radius = 0.2
+height = 0.4
+
+[node name="David" type="CharacterBody3D" unique_id=178926523]
+collision_layer = 2
+motion_mode = 1
+script = ExtResource("1_vuts3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2016184854]
+shape = SubResource("SphereShape3D_ii8kr")
+
+[node name="Visual" type="Node3D" parent="." unique_id=1715572369]
+
+[node name="Body" type="MeshInstance3D" parent="Visual" unique_id=854278683]
+mesh = SubResource("SphereMesh_kmmdg")
+
+[node name="Eye" type="MeshInstance3D" parent="Visual" unique_id=1690790915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.36)
+mesh = SubResource("SphereMesh_1x28y")
+
+[node name="Name Tag" type="Label3D" parent="." unique_id=1264325301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+pixel_size = 0.008
+billboard = 1
+text = "David"
+font_size = 48
